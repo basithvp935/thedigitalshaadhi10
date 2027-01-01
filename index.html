@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wedding invitation</title>
+<meta name="description" content="You are warmly invited to our wedding.">
+<meta name="theme-color" content="#d9a08f">
+<link rel="icon" href="assets/brooch.webp">
+<link rel="preload" as="image" href="assets/facade.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&family=Bellefair&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="style.css">
+<noscript><style>#door{display:none}</style></noscript>
+</head>
+<body class="closed">
+
+<div id="wings" aria-hidden="true"><div class="palace">
+  <i class="side l"></i><i class="side r"></i><img class="facade" src="assets/facade.webp" alt="">
+</div></div>
+
+<div id="door">
+  <div class="palace">
+    <div class="opening">
+      <img class="leaf l" src="assets/door-l.webp" alt="">
+      <img class="leaf r" src="assets/door-r.webp" alt="">
+    </div>
+    <img class="facade" src="assets/facade.webp" alt="">
+    <button id="open" type="button">
+      <img src="assets/brooch.webp" alt="">
+      <span class="guest" id="guest" hidden></span>
+      <span class="script"><span data-t="first"></span> <em>&amp;</em> <span data-t="second"></span></span>
+      <span class="tap">Tap to open</span>
+    </button>
+  </div>
+</div>
+
+<main>
+  <section class="hero" id="top">
+    <div class="lay tl" data-p=".10"><img src="assets/hero-tl.webp" alt=""></div>
+    <div class="lay tr" data-p=".10"><img src="assets/hero-tr.webp" alt=""></div>
+    <div class="lay chand" data-p=".22"><img src="assets/chandelier.webp" alt=""></div>
+    <div class="lay bl" data-p="-.05"><img src="assets/hero-bl.webp" alt=""></div>
+    <div class="lay couple"><img src="assets/couple.webp" alt="The bride and groom seen from behind, standing among flowers"></div>
+    <div class="copy">
+      <img class="bism" src="assets/bismillah.svg" alt="Bismillah ir-Rahman ir-Rahim">
+      <p class="ayah" lang="ar" dir="rtl">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+      <h1 class="script"><span data-t="first"></span><em>&amp;</em><span data-t="second"></span></h1>
+      <p class="when">are getting married</p>
+    </div>
+    <a class="cue" href="#letter" aria-label="Continue to the invitation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
+  </section>
+
+  <section class="letter" id="letter">
+    <div class="arch" id="arch">
+      <svg id="archline" aria-hidden="true" preserveAspectRatio="none">
+        <defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#b98a3e"/><stop offset=".22" stop-color="#f1dca6"/><stop offset=".45" stop-color="#b98436"/>
+          <stop offset=".7" stop-color="#ecd398"/><stop offset="1" stop-color="#b07f33"/></linearGradient></defs>
+        <path class="glow"/><path class="line" pathLength="1"/>
+      </svg>
+      <img class="sprig a" src="assets/sprig.webp" alt=""><img class="sprig b" src="assets/sprig.webp" alt="">
+      <img class="rtr" src="assets/rose-tr.webp" alt=""><img class="rbl" src="assets/rose-bl.webp" alt="">
+      <div class="copy">
+        <p class="rise">Together with their families</p>
+        <h2 class="script rise" data-t="first"></h2>
+        <p class="kin rise" data-t="firstParents"></p>
+        <p class="script and rise">&amp;</p>
+        <h2 class="script rise" data-t="second"></h2>
+        <p class="kin rise" data-t="secondParents"></p>
+        <p class="ask rise">request the honour of your presence and your prayers as they begin their life together</p>
+        <img class="laurel rise" src="assets/laurel.webp" alt="">
+      </div>
+    </div>
+  </section>
+
+  <section class="date" id="date">
+    <div class="lay gtr"><img src="assets/gem-tr.webp" alt=""><i class="star" style="left:33%;top:8%"></i><i class="star" style="left:55%;top:8%"></i><i class="star big" style="left:88%;top:13%"></i><i class="star" style="left:97%;top:63%"></i></div>
+    <div class="lay gbl" data-p="-.05"><img src="assets/gem-bl.webp" alt=""><i class="star big" style="left:28%;top:75%"></i><i class="star" style="left:11%;top:43%"></i><i class="star" style="left:5%;top:24%"></i></div>
+    <div class="lay bride"><img src="assets/bride.webp" alt="Illustration of the bride in a blush gown holding roses"></div>
+    <div class="copy">
+      <h2 class="script rise">Save the date</h2>
+      <div class="medal rise" id="medal">
+        <div class="rays" aria-hidden="true"></div>
+        <div class="bloomer" aria-hidden="true"><img src="assets/bloom.webp" alt=""></div>
+        <i class="star big" style="left:24%;top:13%"></i><i class="star" style="left:84%;top:22%"></i><i class="star big" style="left:93%;top:60%"></i><i class="star" style="left:30%;top:90%"></i><i class="star" style="left:6%;top:56%"></i>
+        <div class="disc">
+          <p id="big"><span id="wd"></span><b id="dn"></b><span id="my"></span></p>
+          <canvas id="foil" aria-hidden="true"></canvas>
+        </div>
+        <img class="ring" src="assets/ring.webp" alt="">
+      </div>
+      <div class="swap">
+        <div class="before"><p>Scratch the rose gold to reveal our day</p><button class="link" id="show" type="button">Show the date</button></div>
+        <div class="after"><div class="count" id="count" role="timer"></div><p class="where" id="where"></p><button class="btn solid" id="ics" type="button">Add to calendar</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="night" id="events">
+    <div class="lay mtl" data-p=".06"><img src="assets/metal-tl.webp" alt=""></div>
+    <div class="lay mtr" data-p=".06"><img src="assets/metal-tl.webp" alt=""></div>
+    <div class="copy">
+      <h2 class="script rise">The celebrations</h2>
+      <div class="events" id="list"></div>
+      <div id="reach">
+        <h2 class="script rise">How to reach us</h2>
+        <article class="card way rise">
+          <svg class="shape" aria-hidden="true"><path/><path/></svg>
+          <img class="bloom r" src="assets/rose-tr.webp" alt=""><img class="bloom l" src="assets/rose-bl.webp" alt="">
+          <span class="pin" aria-hidden="true"><img src="assets/brooch.webp" alt=""></span>
+          <h3 id="wv"></h3>
+          <p id="wa"></p>
+          <a class="btn solid" id="wgo" target="_blank" rel="noopener">Get directions</a>
+        </article>
+      </div>
+      <form id="rsvp" class="card rise">
+        <svg class="shape" aria-hidden="true"><path/><path/></svg><img class="bloom l" src="assets/rose-bl.webp" alt="">
+        <h2 class="script">Will you join us?</h2>
+        <p data-t="replyBy"></p>
+        <label for="rn">Your name</label>
+        <input id="rn" name="name" autocomplete="name" required maxlength="80">
+        <fieldset><legend>Attending</legend>
+          <label><input type="radio" name="going" value="yes" id="gy" checked><span>Joyfully, yes</span></label>
+          <label><input type="radio" name="going" value="no" id="gn"><span>With regret, no</span></label>
+        </fieldset>
+        <div id="guestsRow" class="row"><span id="gl">Guests</span>
+          <button type="button" id="less" aria-label="Fewer guests">−</button><output id="gc" aria-labelledby="gl">2</output><button type="button" id="more" aria-label="More guests">+</button>
+        </div>
+        <button class="btn solid" type="submit">Send reply on WhatsApp</button>
+      </form>
+      <p class="end rise">“And He placed between you affection and mercy.”<small>Qur’an 30:21</small></p>
+      <p class="script sign rise"><span data-t="first"></span> &amp; <span data-t="second"></span></p>
+    </div>
+    <div class="garden" aria-hidden="true"><i class="flame one"></i><i class="flame two"></i></div>
+  </section>
+</main>
+
+<canvas id="petals" aria-hidden="true"></canvas>
+<button id="sound" type="button" hidden aria-pressed="true" aria-label="Music"><i></i><i></i><i></i><i></i></button>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
