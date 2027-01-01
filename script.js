@@ -172,5 +172,75 @@ if(!calm){
     if(pop.length&&pop[0].l<=0)pop=[];
     requestAnimationFrame(fall)};
   requestAnimationFrame(fall);
+
+  /* butterflies: wander near the edges, rest on the flowers, pour out when the doors open */
+  const sky=$('#sky'),TAU=Math.PI*2;
+  const doorSpots=[['#door .facade',.17,.05],['#door .facade',.82,.045],['#door .leaf.l',.86,.6],['#door .leaf.r',.15,.6]];
+  const spots=[['.tl',.22,.27],['.tl',.5,.3],['.tr',.8,.35],['.bl',.3,.72],['.rtr',.68,.23],['.rbl',.35,.76],['.gtr',.72,.3],['.gbl',.5,.68],['.medal',.25,.22],['.medal',.79,.74],['.garden',.3,.74],['.garden',.8,.66],
+    ...$$('.card .bloom.r').map(e=>[e,.66,.24]),...$$('#list .bloom.l').map(e=>[e,.35,.76])].map(s=>[typeof s[0]==='string'?$(s[0]):s[0],s[1],s[2]]);
+  doorSpots.forEach(s=>s[0]=$(s[0]));
+  const at=s=>{const r=s[0].getBoundingClientRect(),c=sky.getBoundingClientRect();return r.width?{x:r.left-c.left+r.width*s[1],y:r.top+r.height*s[2]}:null};
+  const seen=p=>p&&p.x>14&&p.x<W-14&&p.y>24&&p.y<H-24;
+  const make=(x,y,size)=>{
+    const el=document.createElement('div');el.className='fly';el.style.fontSize=size+'px';
+    el.innerHTML='<i class="sh"></i><img class="wg" src="assets/wing.webp" alt=""><img class="wg" src="assets/wing.webp" alt=""><img class="bd" src="assets/butterfly-body.webp" alt="">';
+    sky.append(el);const k=el.children;
+    return{el,sh:k[0],r:k[1],l:k[2],x,y,h:R()*TAU,t:R()*9,f:R()*TAU,z:1,sp:0,spot:null,rest:0,tx:x,ty:y,until:0};
+  };
+  let flock=[],burstFlock=[];
+  const aim=b=>{
+    b.spot=null;b.until=b.t+5+R()*4;
+    const free=(B.classList.contains('opened')?spots:doorSpots).filter(s=>!flock.some(o=>o.spot===s)&&seen(at(s)));
+    if(free.length&&R()<.6){b.spot=free[R()*free.length|0];return}
+    const side=R()<.5?.04+R()*.2:.76+R()*.2;b.tx=(R()<.85?side:R())*W;b.ty=(.08+R()*.8)*H;
+  };
+  const pose=(b,flap,lean)=>{
+    b.el.style.transform=`translate3d(${b.x.toFixed(1)}px,${b.y.toFixed(1)}px,0) scale(${b.z.toFixed(3)}) perspective(420px) rotateX(${lean}deg) rotateZ(${(b.h*57.296+90).toFixed(1)}deg)`;
+    b.r.style.transform=`rotateY(${-flap.toFixed(1)}deg)`;b.l.style.transform=`scaleX(-1) rotateY(${-flap.toFixed(1)}deg)`;
+  };
+  const turn=(a,b,k)=>{let d=(b-a)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;return a+d*Math.min(1,k)};
+  const big=Math.max(58,Math.min(84,W*.17));
+  flock=[make(-40,H*.3,big),make(W+40,H*.5,big*.8),make(W*.5,H+40,big*.64)];flock.forEach(aim);
+  let was=performance.now(),sy=scrollY;
+  const soar=now=>{
+    const dt=Math.max(0,Math.min(.05,(now-was)/1000));was=now;const ds=scrollY-sy;sy=scrollY;
+    for(const b of flock){
+      b.t+=dt;
+      if(b.rest>0){                                   /* sitting on a flower, wings breathing */
+        b.rest-=dt;const p=at(b.spot);
+        if(!seen(p)||b.rest<=0){b.rest=0;aim(b);b.sp=40;continue}
+        b.x=p.x;b.y=p.y;b.h=turn(b.h,b.land,dt*3);b.sh.style.opacity=1;
+        pose(b,38+30*Math.sin(b.t*2.1),24);continue;
+      }
+      b.y-=ds*.35;
+      let tx=b.tx,ty=b.ty;
+      if(b.spot){const p=at(b.spot);if(!seen(p)){aim(b);continue}tx=p.x;ty=p.y}
+      const dx=tx-b.x,dy=ty-b.y,d=Math.hypot(dx,dy);
+      if(b.spot&&d<7){b.rest=4+R()*5;b.land=-Math.PI/2+(R()-.5)*1.5;continue}
+      if((!b.spot&&d<40)||b.t>b.until+(b.spot?6:0))aim(b);
+      const sway=Math.min(1,d/130);
+      b.h=turn(b.h,Math.atan2(dy,dx)+Math.sin(b.t*2.3)*.75*sway,dt*(d<90?7:2.6));
+      b.sp+=((d<90&&b.spot?28+d*.8:105+35*Math.sin(b.t*1.1))-b.sp)*dt*2.5;
+      b.x+=Math.cos(b.h)*b.sp*dt;b.y+=Math.sin(b.h)*b.sp*dt+Math.sin(b.t*5.2)*22*sway*dt;
+      b.y=Math.max(-90,Math.min(H+90,b.y));
+      const glide=Math.sin(b.t*.9)>.72;               /* short glides between wing beats */
+      b.f+=dt*(glide?5:27);b.sh.style.opacity=0;
+      pose(b,glide?16+8*Math.sin(b.f):33+43*Math.sin(b.f),40);
+    }
+    for(const b of burstFlock){
+      b.t+=dt;if(b.t<0)continue;
+      b.el.style.visibility='visible';b.f+=dt*30;b.z=.16+b.t*b.g;b.h=b.a+Math.sin(b.t*4+b.a)*.4;
+      b.x+=Math.cos(b.h)*b.v*(.5+b.t)*dt;b.y+=Math.sin(b.h)*b.v*(.5+b.t)*dt;b.sh.style.opacity=0;
+      pose(b,33+43*Math.sin(b.f),40);
+      if(b.x<-120||b.x>W+120||b.y<-120||b.y>H+120||b.t>6){b.el.remove();b.gone=true}
+    }
+    burstFlock=burstFlock.filter(b=>!b.gone);
+    requestAnimationFrame(soar);
+  };
+  requestAnimationFrame(soar);
+  $('#open').addEventListener('click',()=>{
+    flock.forEach(b=>{b.rest=0;aim(b)});
+    for(let i=0;i<11;i++){const b=make(W*(.46+R()*.08),H*(.5+R()*.14),big);b.el.style.visibility='hidden';b.t=-.75-i*.13;b.a=-Math.PI/2+(i/10)*2.3*(i%2?1:-1);b.v=130+R()*80;b.g=.38+R()*.3;burstFlock.push(b)}
+  },{once:true});
 }
 }

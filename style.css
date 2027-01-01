@@ -107,7 +107,7 @@ h1 em{display:block;font-size:.44em;line-height:.6;color:var(--gold)}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:rotate(45deg)}}
 .date h2,.night h2{font-size:calc(var(--W)*.148)}
 .date h2{color:var(--berry);width:78%}
-.medal{position:relative;width:calc(var(--W)*1.02);aspect-ratio:1;margin:calc(var(--W)*.03) 0 calc(var(--W)*.03) calc(50% - var(--W)*.51);display:grid;place-items:center}
+.medal{position:relative;width:calc(var(--W)*.86);aspect-ratio:1;margin:calc(var(--W)*.03) 0 calc(var(--W)*.03) calc(50% - var(--W)*.43);display:grid;place-items:center}
 .medal>*{grid-area:1/1}
 .rays{width:130%;height:130%;margin:-15%;background:repeating-conic-gradient(#f3cfa600 0 7deg,#f0c69a70 11deg,#f3cfa600 15deg);-webkit-mask:radial-gradient(closest-side,#000 40%,#0000);mask:radial-gradient(closest-side,#000 40%,#0000);opacity:0;transition:opacity 1.6s;animation:spin 90s linear infinite}
 .dated .rays{opacity:1}
@@ -118,9 +118,9 @@ h1 em{display:block;font-size:.44em;line-height:.6;color:var(--gold)}
 @keyframes spin{to{transform:rotate(1turn)}}
 .disc{position:relative;width:52%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 25%,#fff,#fbefe8 70%,#f1dcd2);box-shadow:0 8px 26px 8px #6d2a3566}
 .ring{position:relative;width:59%;pointer-events:none}
-#big{line-height:1.1;font-size:calc(var(--W)*.056)}
+#big{line-height:1.1;font-size:calc(var(--W)*.05)}
 #big span{display:block}
-#big b{display:block;font:400 calc(var(--W)*.25)/.95 Bellefair,Georgia,serif;font-variant-numeric:lining-nums;color:var(--berry)}
+#big b{display:block;font:400 calc(var(--W)*.21)/.95 Bellefair,Georgia,serif;font-variant-numeric:lining-nums;color:var(--berry)}
 #foil{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;touch-action:none;cursor:grab;transition:opacity .9s,transform .9s}
 .dated #foil{opacity:0;transform:scale(.96);pointer-events:none}
 html:not(.js) #foil{display:none}
@@ -188,6 +188,12 @@ fieldset input:focus-visible+span{outline:2px solid var(--wine);outline-offset:3
 
 /* ---------- always there ---------- */
 #petals{position:fixed;top:0;left:50%;width:var(--W);height:100%;margin-left:calc(var(--W)*-.5);pointer-events:none;z-index:30}
+#sky{position:fixed;top:0;bottom:0;left:50%;width:var(--W);margin-left:calc(var(--W)*-.5);overflow:hidden;pointer-events:none;z-index:30}
+.fly{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.fly>*{position:absolute;max-width:none}
+.fly .wg{left:0;top:-.32em;width:.5em;height:.667em;transform-origin:0 48%;will-change:transform}
+.fly .bd{left:-.083em;top:-.212em;width:.167em;height:.467em}
+.fly .sh{left:-.42em;top:-.3em;width:.84em;height:.7em;background:radial-gradient(closest-side,#4b1c1a70,#4b1c1a00);transform:translate3d(.04em,.07em,-1px);transition:opacity .5s}
 #sound{position:fixed;z-index:31;top:max(14px,env(safe-area-inset-top,0px));left:calc(50% + var(--W)/2 - 60px);width:46px;height:46px;padding:0;border:0;border-radius:50%;background:#fff6eff0;box-shadow:0 0 0 1px #b98a3e,0 4px 12px #4b1c1a40;display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer}
 #sound i{width:3px;height:18px;border-radius:3px;background:#7c3a40;animation:bars 1s ease-in-out infinite alternate}
 #sound i:nth-child(2){animation-delay:-.7s}#sound i:nth-child(3){animation-delay:-.35s}#sound i:nth-child(4){animation-delay:-.9s}
@@ -199,4 +205,4 @@ fieldset input:focus-visible+span{outline:2px solid var(--wine);outline-offset:3
 .js .rise.in{opacity:1;transform:none}
 @media(min-width:600px){main{box-shadow:0 0 0 1px #c79b52,0 0 70px #1d070980}}
 @media(max-width:420px){#wings{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.opened #door .palace{transform:none}.star{opacity:.8}#petals{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.opened #door .palace{transform:none}.star{opacity:.8}#petals,#sky{display:none}}
