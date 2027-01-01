@@ -33,18 +33,12 @@ button,input{font:inherit;color:inherit}
 .leaf{position:absolute;top:8.789%;height:88.135%;max-width:none}
 .leaf.l{left:9.722%;width:41.059%;transform-origin:1% 50%}
 .leaf.r{left:50.781%;width:40.365%;transform-origin:99% 50%}
-#open{position:absolute;left:50%;top:45%;width:max(calc(var(--h)*.3),236px);height:max(calc(var(--h)*.385),312px);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5em;padding:1.9em .8em 1em;border:0;border-radius:50%;cursor:pointer;
-  background:radial-gradient(ellipse at 40% 22%,#fffaf5,#f6e8df 68%,#e9d0c5);
-  box-shadow:0 0 0 2px #b98a3e,0 0 0 8px #f6e8df,0 0 0 10px #c79b52,0 20px 38px 6px #4b1c1a90}
-#open::before{content:"";position:absolute;inset:11px;border:1px solid #c79b5288;border-radius:50%}
-#open>img{position:absolute;top:calc(var(--h)*-.045);width:calc(var(--h)*.085);border-radius:50%;box-shadow:0 0 0 3px #e7cfa0,0 0 0 5px #b98a3e,0 6px 14px #4b1c1a90}
-#open .script{font-size:max(calc(var(--h)*.054),40px);line-height:.95;color:var(--berry)}
-#open .script>span{display:block}
-#open .script em{font-size:.66em;color:var(--gold)}
-#open .guest{font-size:18px;line-height:1.2}
-#open .tap{position:relative;font-size:17px;line-height:1;padding:.62em 1.3em .55em;border-radius:99px;background:#6d2a35;color:#fff4ee;animation:beat 2.2s ease-in-out infinite}
-@keyframes beat{50%{transform:scale(1.06)}}
-.opened #open{opacity:0;transform:translate(-50%,-50%) scale(.92);transition:.5s;pointer-events:none}
+#open{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#open:focus-visible{outline:3px solid #fff4ee;outline-offset:-8px}
+.seam{position:absolute;left:50.7%;top:11%;height:85.4%;width:7%;margin-left:-3.5%;pointer-events:none;background:radial-gradient(closest-side,#fff3d2,#ffe2a880 22%,#ffdf9f00);animation:seam 2.8s ease-in-out infinite}
+@keyframes seam{0%,100%{opacity:.25;transform:scaleX(.5)}50%{opacity:.95;transform:scaleX(1)}}
+.knock{pointer-events:none}.knock.two{animation-delay:-1.5s}
+.opened .seam,.opened .knock{animation:none;opacity:0;transition:opacity .5s}
 .opened .leaf.l{transform:rotateY(104deg);transition:transform 2.3s cubic-bezier(.55,.05,.3,1) .3s}
 .opened .leaf.r{transform:rotateY(-104deg);transition:transform 2.3s cubic-bezier(.55,.05,.3,1) .3s}
 .opened #door .palace{transform:scale(2.7);transition:transform 2.5s cubic-bezier(.6,0,.4,1) 1.3s}
@@ -95,6 +89,7 @@ h1 em{display:block;font-size:.44em;line-height:.6;color:var(--gold)}
 .sprig.b{right:calc(var(--k)*-72);bottom:calc(var(--k)*10);transform:scaleX(-1)}
 .letter .copy{padding:calc(var(--k)*150) calc(var(--k)*44) calc(var(--k)*150)}
 .letter h2{font-size:calc(var(--W)*.168);color:var(--berry);margin-top:.35em}
+.letter .guest{font-size:23px;color:var(--berry);margin-bottom:.5em}
 .kin{max-width:15em;margin:.35em auto 0;font-size:19px;line-height:1.35}
 .and{font-size:46px;color:var(--gold);margin-top:.45em}
 .letter .and+h2{margin-top:.1em}
