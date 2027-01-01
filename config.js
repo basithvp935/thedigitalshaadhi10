@@ -4,8 +4,8 @@
    Personal link for a guest:  index.html?to=Fathima%20and%20Family
 ------------------------------------------------------------------- */
 window.INVITE = {
-  first:  "Ayaan",
-  second: "Zoya",
+  first:  "Mishal",
+  second: "Liya",
   firstParents:  "Son of Mr. Rahman & Mrs. Nadia Rahman",
   secondParents: "Daughter of Mr. Salim & Mrs. Farah Salim",
 

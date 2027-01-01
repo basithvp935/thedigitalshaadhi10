@@ -68,9 +68,6 @@ h1 em{display:block;font-size:.44em;line-height:.6;color:var(--gold)}
 .when{font-size:calc(var(--W)*.056)}
 .opened .when{animation:fade 1.2s 4.6s backwards}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}}
-.cue{position:absolute;z-index:4;left:50%;bottom:18px;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:#fff6efe8;box-shadow:0 0 0 1px #b98a3e,0 4px 12px #4b1c1a40;display:grid;place-items:center;animation:bob 1.9s ease-in-out infinite}
-.cue svg{width:20px;fill:none;stroke:var(--berry);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-@keyframes bob{50%{transform:translateY(6px)}}
 
 /* ---------- 2 letter ---------- */
 .letter{background:radial-gradient(70% 40% at 50% 50%,#fcf6f1,#fcf6f100),linear-gradient(#d9c6ba,#f0e6dd 14%,#f0e6dd 75%,#f7eee7);padding:76px 0 90px}
